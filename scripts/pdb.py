@@ -2,12 +2,12 @@
 import os
 import argparse
 
-# Configurer le parseur d'arguments
+# Configure le parseur d'arguments
 parser = argparse.ArgumentParser(description="Extract alpha carbon lines from PDB files.")
 parser.add_argument("-d", "--pdb_dir", required=True, help="Path to the directory containing PDB files.")
 parser.add_argument("-o", "--output_dir", required=True, help="Path to the output directory for extracted alpha carbon files.")
 
-# Parser les arguments
+# Parse les arguments
 args = parser.parse_args()
 
 # Définition d'une fonction pour extraire les lignes des carbones alpha
