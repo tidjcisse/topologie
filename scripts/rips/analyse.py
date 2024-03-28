@@ -90,19 +90,13 @@ def visualize_results(distances, num_files_a, num_files_b, file_pairs, target_fi
     im = axs[1].imshow(distance_matrix, cmap='viridis', aspect='auto')
     fig.colorbar(im, ax=axs[1])
     axs[1].set_title('Heatmap des distances de Wasserstein')
-    axs[1].set_xlabel('bcl')
-    axs[1].set_ylabel('zebra_fish')
-
-    # Optionnel: Ajuster les étiquettes des axes si vous avez les listes de noms
-    # axs[1].set_xticks(np.arange(len(reference_files)))
-    # axs[1].set_yticks(np.arange(len(target_files)))
-    # axs[1].set_xticklabels(reference_files)
-    # axs[1].set_yticklabels(target_files)
-    # plt.setp(axs[1].get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
-
+    axs[1].set_xlabel('Reference')
+    axs[1].set_ylabel('Target')
     plt.tight_layout()
-    plt.savefig('bcl_zebrafish_visualization.png')
+    plt.savefig('visualization.png')
     plt.close(fig)
+
+    
 def save_results_to_csv(results, output_csv_path="output_distances.csv"):
     # Sorting the results based on the normalized distances
     sorted_results = sorted(results, key=lambda x: x[0] if x[0] is not np.nan else np.inf)
@@ -113,15 +107,16 @@ def save_results_to_csv(results, output_csv_path="output_distances.csv"):
              r[0], r[3], r[4]] for r in sorted_results if r[0] is not np.nan]
 
     # Creating DataFrame and saving to CSV
-    df = pd.DataFrame(data, columns=['Barcode homo zebra_fish', 'Barcode bcl', 'Distance',
-                                     'Nb Carbone Alpha zebra_fish', 'Nb Carbone Alpha bcl'])
+    df = pd.DataFrame(data, columns=['Barcode Target', 'Barcode Ref', 'Distance',
+                                     'Nb Carbone Alpha Target', 'Nb Carbone Alpha Reference'])
     df.to_csv(output_csv_path, index=False)
 
+#SPECIFIER LES CHEMINS
 if __name__ == "__main__":
-    csv_a_dir = "/data/home/tfoussenisalamicisse/projet_hp/pdb_files_zebrafish/bc_dim1"
-    pdb_a_dir = "/data/home/tfoussenisalamicisse/projet_hp/pdb_files_zebrafish/pdb_ca_files"
-    csv_b_dir = "/data/home/tfoussenisalamicisse/projet_hp/results/bc_dim1"
-    pdb_b_dir = "/data/home/tfoussenisalamicisse/projet_hp/all_prot_structure_coord"
+    csv_a_dir = ""
+    pdb_a_dir = ""
+    csv_b_dir = ""
+    pdb_b_dir = ""
 
     # Processing pairs and obtaining results
     results = process_pairs(csv_a_dir, pdb_a_dir, csv_b_dir, pdb_b_dir)
