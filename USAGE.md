@@ -1,6 +1,6 @@
 # Using the Scripts for Persistent Homology Analysis
 
-This project includes two main scripts designed to filter Alpha Carbons in PDB files (from database or predicted by Alphafold2), a workflow of three scripts to analyze protein structures through persistence barcodes and calculate Wasserstein distances for comparison with Alpha Conplex construction and two scripts to perform the same analysis but with Rips Complex construction.
+This project includes two main scripts designed to filter Alpha Carbons in PDB files (from PDB database or predicted by Alphafold2), a workflow of three scripts to analyze protein structures through persistence barcodes and calculate Wasserstein distances for comparison for Alpha Conplex construction and two scripts to perform the same analysis for Rips Complex construction.
 
 ## Requirements
 
