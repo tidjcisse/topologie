@@ -1,7 +1,7 @@
 # SCRIPTS Documentation
 
 ## Overview
-This project utilizes two scripts to process PDB files and a workflow of three scripts to analyze the BCL2 protein family using Persistent Homology with Alpha Complexe method and two scripts to analyze but with Rips Complexe method.
+This project utilizes two scripts to process PDB files, a workflow of three scripts to analyze the BCL2 protein family using Persistent Homology with Alpha Complexe method automatically and two scripts to analyze but with Rips Complexe method.
 
 ## 1. PDB File Processing Script (pdb.py)
 
@@ -16,10 +16,20 @@ Execute this script with the following command: `./pdb.py -d /path/to/pdb -o /pa
 
 ## 2. Alphafold2 Processing Script (alphafold2.py)
 
-**Description:** This script processes Alphafold2 predicted PDB files. It reads predicted PDB files, analyzes the confidence scores, and filters out low-confidence Alpha Carbons to improve the accuracy of protein structure analysis.
+## pLDDT Score Filtering Script (`plddt_filtering.py`)
 
-**Key Functions:**
-- `process_alphafold_pdb(pdb_file, pkl_file, output_dir)`: Processes Alphafold2 predicted PDB files to filter Alpha Carbons based on confidence scores and saves the filtered PDB files.
+### Overview
+This script processes PDB files based on per-residue confidence scores known as pLDDT (predicted Local Distance Difference Test) scores, which are provided in accompanying pickle files. It filters and copies the PDB files, retaining only alpha carbon atoms with pLDDT scores above a specified threshold.
+
+### Key Functions
+
+- The script reads the pLDDT scores from the pickle files and correlates these scores with alpha carbon atoms in the PDB files.
+
+- It applies a threshold to determine the alpha carbon atoms to be retained based on their confidence scores.
+
+- If the percentage of low-confidence alpha carbons is below a certain threshold, all atoms are kept; otherwise, only high-confidence atoms are retained.
+
+- The output is a set of filtered PDB files which are saved to a specified directory and a CSV file with the number of alpha carbones and the mean pLDDT of the structure before and after processing.
 
 **Usage:**
 Execute this script with the following command: `./alphafold2.py -d /path/to/pdb_predicted -o /path/to/output`.
@@ -37,7 +47,7 @@ Execute this script with the following command: `./alphafold2.py -d /path/to/pdb
 Run automatically for each PDB file in your dataset to generate persistence barcodes and corresponding CSV files.
 Execute this script with the following command: `./topologie.py -ref /path/to/pdb_ref -target path/to/pdb_target -o /path/to/output`
 
-## 4. Wasserstein Distance Calculation and Visualization Script
+## 4a. Wasserstein Distance Calculation and Visualization Script
 
 **Description:** After generating persistence barcodes, this script calculates the normalized Wasserstein distance between pairs of barcodes to evaluate structural similarities. Results are visualized through heatmaps and density plots.
 
@@ -65,5 +75,24 @@ This script facilitates the study of protein structures using the Rips complex a
 - `process_file(input_path, output_dir1, output_dir2, file)`: Orchestrates the reading of a PDB file, the calculation of the Rips complex, and the saving of barcode data into CSV files for further analysis.
 
 **Usage:**
+Use this script to compare the structural similarities of proteins within the BCL2 family, based on their persistence barcodes.
+Before running, specified input and output path in the script.
+
+## 4b. Wasserstein Distance Calculation and Visualization Script
+
+### Overview
+This script implements a workflow for analyzing structural similarities between protein barcodes using Wasserstein distance. The script normalizes the distance calculation by the average number of alpha carbons between two compared proteins, offering a way to equate barcode distances despite differences in protein sizes. 
+
+### Key Functions
+
+- `count_alpha_carbons(file_path)`: Counts the number of alpha carbon atoms within a given PDB file, providing a normalization factor for Wasserstein distance calculation.
+
+- `calculate_normalized_wasserstein_distance(args)`: Computes the Wasserstein distance between two persistence barcodes, normalizes it based on the average alpha carbon count, and handles cases where barcodes are empty.
+
+- `process_pairs(csv_a_dir, pdb_a_dir, csv_b_dir, pdb_b_dir)`: Pairs up barcode files from two sets of proteins, prepares the computation tasks, and utilizes multiprocessing to process them in parallel.
+
+- `visualize_results(distances, num_files_a, num_files_b, file_pairs, target_files, reference_files)`: Creates and saves visual representations of the computed Wasserstein distances, including a density plot and a heatmap for quick visual assessment of structural similarities.
+
+### Usage
 Use this script to compare the structural similarities of proteins within the BCL2 family, based on their persistence barcodes.
 Before running, specified input and output path in the script.
