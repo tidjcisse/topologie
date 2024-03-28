@@ -2,11 +2,11 @@
 
 ## Understanding Apoptosis and the BCL2 Family
 
-Apoptosis, a critical physiological process, selectively eliminates cells to maintain health and prevent disease. The BCL2 family of proteins plays a pivotal role in the regulation of this process. Members of this family can be either anti-apoptotic, such as Bcl-2, Bcl-xL, Bcl-w, and Mcl-1 in humans, promoting cell survival, or pro-apoptotic, like Bax and Bak, promoting apoptosis and maintaining the balance of cell death and survival.
+Apoptosis, a critical physiological process, selectively eliminates cells to maintain health and prevent disease. The BCL2 family of proteins plays a pivotal role in the regulation of this process. Members of this family have a well preserved 3D structures but a huge primary sequence variabily making them difficult to identify.
 
 ## Aim of the Project
 
-Our goal is to pioneer a novel approach for protein identification and characterization, utilizing persistent homology—a mathematical framework from Topological Data Analysis (TDA). This method transcends traditional sequence alignment and statistical modeling challenges posed by the diversity of BCL2 sequences across species.
+Our goal is to use a novel approach for protein identification and characterization, utilizing persistent homology—a mathematical framework from Topological Data Analysis (TDA). This method transcends traditional sequence alignment and statistical modeling challenges posed by the diversity of BCL2 sequences across species.
 
 ## Significance of BCL2 Proteins
 
@@ -24,8 +24,8 @@ The research encompasses two distinct stages:
    We use sequences from our Reference Proteome to predict and evaluate 3D structures of BCL2 proteins using AlphaFold2. We focus on high-confidence structures to ensure the quality and reliability of subsequent analyses.
 
 2. **Topological Data Analysis:**
-   TDA, particularly persistent homology, is utilized to gain insights into the topology of BCL2 proteins. We automate the generation of barcodes for each structure and create a Wasserstein distance matrix, distributing these distances in a density plot to identify ranges that indicate significant structural similarity and a heatmap to visualize the pairwise distances between structures, revealing clusters and patterns of similarity within the protein family.
+   Persistent homology, is utilized to gain insights into the topology of BCL2 proteins. We automate the generation of barcodes for each structure and create a Wasserstein distance matrix, distributing these distances in a density plot to identify ranges that indicate significant structural similarity and a heatmap to visualize the pairwise distances between structures, revealing clusters and patterns of similarity within the protein family.
 
 ## Conclusion
 
-The project endeavors to enhance the methods for protein family identification and classification. By adopting a topological perspective, we aim to add a new dimension to bioinformatics analyses, providing a more nuanced understanding of protein structure and function relationships.
+The project endeavors to enhance the methods for protein family identification and classification. By adopting a topological perspective, we aim to provide a more nuanced understanding of protein structure and function relationships.
