@@ -24,7 +24,7 @@ Execute this script with the following command: `./pdb.py -d /path/to/pdb -o /pa
 **Usage:**
 Execute this script with the following command: `./alphafold2.py -d /path/to/pdb_predicted -o /path/to/output`.
 
-## 3. Protein Structure and Barcode Generation Script
+## 3a. Protein Structure and Barcode Generation Script
 
 **Description:** This script reads protein structures from PDB files, generates alpha complexes, computes persistence barcodes for 1D and 2D homologies, and saves the results as both PNG images and CSV files.
 
@@ -51,7 +51,7 @@ Execute this script with the following command: `./topologie.py -ref /path/to/pd
 Use this script to compare the structural similarities of proteins within the BCL2 family, based on their persistence barcodes.
 Run automatically.
 
-## 5. Rips Complexe method
+## 3b. Rips Complexe method
 
 ### Overview
 This script facilitates the study of protein structures using the Rips complex approach from Topological Data Analysis (TDA). It reads 3D structures from PDB files, computes the Rips complex for the coordinates, and extracts persistence barcodes for homological features in dimensions 1 and 2.
@@ -64,4 +64,6 @@ This script facilitates the study of protein structures using the Rips complex a
 
 - `process_file(input_path, output_dir1, output_dir2, file)`: Orchestrates the reading of a PDB file, the calculation of the Rips complex, and the saving of barcode data into CSV files for further analysis.
 
-
+**Usage:**
+Use this script to compare the structural similarities of proteins within the BCL2 family, based on their persistence barcodes.
+Before running, specified input and output path in the script.
