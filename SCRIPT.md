@@ -1,7 +1,7 @@
 # SCRIPTS Documentation
 
 ## Overview
-This project utilizes two scripts to process PDB files and three scripts to analyze the BCL2 protein family using Persistent Homology.
+This project utilizes two scripts to process PDB files and a workflow of three scripts to analyze the BCL2 protein family using Persistent Homology with Alpha Complexe method and two scripts to analyze but with Rips Complexe method.
 
 ## 1. PDB File Processing Script (pdb.py)
 
@@ -51,3 +51,4 @@ Execute this script with the following command: `./topologie.py -ref /path/to/pd
 Use this script to compare the structural similarities of proteins within the BCL2 family, based on their persistence barcodes.
 Run automatically.
 
+## 5. Rips Complexe method
