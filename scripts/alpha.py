@@ -26,7 +26,6 @@ def calculate_alpha_complex(coordinates):
     return barcode1, barcode2
 
 def process_file(input_path, output_dir, file_name, dimension, is_reference):
-    # Choix du préfixe en fonction de l'appartenance du fichier à l'ensemble de référence ou cible
     output_file_base_prefix = "ref_" if is_reference else "target_"
     output_file_base = output_file_base_prefix + os.path.basename(file_name)[:-4]
     
