@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document provides details on the datasets used for the analysis of the BCL2 protein family through persistent homology. The datasets include 111 sequences from a Reference Proteome of validated BCL2 proteins and a Control Proteome from well-characterized species (already Alpha Carbones filtered with `pdb.py`)
+This document provides details on the datasets used for the analysis of the BCL2 protein family through persistent homology. The datasets include 111 sequences from a Reference Proteome of validated BCL2 proteins (already predicted using Alphafold2) and a Control Proteome from well-characterized species (already Alpha Carbones filtered with `pdb.py` and `alphafold2.py`)
 
 ## Datasets Description
 
@@ -15,6 +15,6 @@ This document provides details on the datasets used for the analysis of the BCL2
 - **Purpose:** To refine and validate the approach by filtering out less probable candidates for BCL2 proteins and managing data volume efficiently.
 
 ### PDB files, Barcodes and Plots
-- **Description:** Results from the workflow for each Control Proteome against Reference Proteome.
+- **Description:** Results from the workflow for each Control Proteome against Reference Proteome and Reference against itself.
 
 For more information on how these datasets are utilized in our analysis and how we obtain the Results, please refer to the [Project Overview](#project-overview) and [USAGE](#usage)section.
