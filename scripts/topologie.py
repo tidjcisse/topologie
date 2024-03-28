@@ -25,8 +25,8 @@ def main(reference_path, target_path, output_dir):
             ref_output_csv_dir=base_dir_ref + "/output",
             target_output_csv_dir=base_dir_target + "/output",
             barcode_suffix=barcode_suffix,
-            pdb_reference_dir=reference_path, # Utilisez le chemin original vers les fichiers PDB de référence
-            pdb_target_dir=target_path # Utilisez le chemin original vers les fichiers PDB cible
+            pdb_reference_dir=reference_path,
+            pdb_target_dir=target_path
         )
         visualize_results(results, barcode_suffix, output_dir)
 
