@@ -99,7 +99,7 @@ def visualize_results(results, barcode_suffix, output_dir):
     # Heatmap
     im = axs[1].imshow(distance_matrix, cmap='viridis', aspect=1)
     fig.colorbar(im, ax=axs[1])
-    axs[1].set_title(f'Heatmap of Wasserstein Distances - Dimension {barcode_suffix}')
+    axs[1].set_title(f'Heatmap des distances de Wasserstein en Dimension {barcode_suffix}')
     axs[1].set_xlabel('Target Files')
     axs[1].set_ylabel('Reference Files')
     plt.tight_layout()
