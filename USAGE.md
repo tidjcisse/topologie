@@ -64,7 +64,7 @@ This streamlined process simplifies the analysis of protein structures using top
 
 ## Step 2b: Calculating Wasserstein Distance and Visualization (RipsComplex)
 
-**Prepare Your PDB Files:** Place your protein structure files (in PDB format, with only alpha carbon atoms) in the appropriate input directory. The input and output directories have to be specified in the `rips_complex.py` script itself.
+**Prepare Your PDB Files:** Place your protein structure files (in PDB format, with only alpha carbon atoms) in the appropriate input directory. The input and output directories have to be specified in the `rips_complex.py` script.
 
 #### Results
 
