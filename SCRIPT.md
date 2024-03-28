@@ -1,7 +1,7 @@
 # SCRIPTS Documentation
 
 ## Overview
-This project utilizes two scripts to process PDB files, a workflow of three scripts to analyze the BCL2 protein family using Persistent Homology with Alpha Complexe method automatically and two scripts to analyze but with Rips Complexe method.
+This project utilizes two main scripts designed to filter Alpha Carbons in PDB files (from PDB database or predicted by Alphafold2), a workflow of three scripts to analyze protein structures through persistence barcodes and calculate Wasserstein distances for comparison for Alpha Conplex construction and two scripts to perform the same analysis for Rips Complex construction.
 
 ## 1. PDB File Processing Script (pdb.py)
 
@@ -29,7 +29,7 @@ This script processes PDB files based on per-residue confidence scores known as 
 
 - If the percentage of low-confidence alpha carbons is below a certain threshold, all atoms are kept; otherwise, only high-confidence atoms are retained.
 
-- The output is a set of filtered PDB files which are saved to a specified directory and a CSV file with the number of alpha carbones and the mean pLDDT of the structure before and after processing.
+- The output is a set of filtered PDB files which are saved to a specified directory and a CSV file with the number of alpha carbones and the mean pLDDT of the structure before and after the process.
 
 **Usage:**
 Execute this script with the following command: `./alphafold2.py -d /path/to/pdb_predicted -o /path/to/output`.
