@@ -52,3 +52,16 @@ Use this script to compare the structural similarities of proteins within the BC
 Run automatically.
 
 ## 5. Rips Complexe method
+
+### Overview
+This script facilitates the study of protein structures using the Rips complex approach from Topological Data Analysis (TDA). It reads 3D structures from PDB files, computes the Rips complex for the coordinates, and extracts persistence barcodes for homological features in dimensions 1 and 2.
+
+### Key Functions
+
+- `read_coordinates_from_pdb(file_path)`: Reads the 3D coordinates of atoms from a PDB file using the BioPython PDBParser.
+
+- `calculate_rips_complex(coordinates)`: Utilizes the GUDHI library to create a Rips complex from the given set of coordinates and computes the persistence barcodes for dimensions 1 and 2.
+
+- `process_file(input_path, output_dir1, output_dir2, file)`: Orchestrates the reading of a PDB file, the calculation of the Rips complex, and the saving of barcode data into CSV files for further analysis.
+
+
