@@ -32,10 +32,12 @@ def process_file(input_path, output_dir1, output_dir2, file):
     barcode_df1.to_csv(barcode_file_path1, index=False)
     barcode_df2.to_csv(barcode_file_path2, index=False)
 
+
+#SPECIFIER LES CHEMINS
 if __name__ == "__main__":
-    input_path = "/data/home/tfoussenisalamicisse/projet_hp/all_prot_structure_coord"
-    output_dir1 = "/data/home/tfoussenisalamicisse/projet_hp/results/bc_dim1"
-    output_dir2 ="/data/home/tfoussenisalamicisse/projet_hp/results/bc_dim2"
+    input_path = ""
+    output_dir1 = ""
+    output_dir2 =""
 
     files = [f for f in os.listdir(input_path) if f.endswith('.pdb')]
     process_file_partial = partial(process_file, input_path, output_dir1, output_dir2)
